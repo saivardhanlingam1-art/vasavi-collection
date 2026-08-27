@@ -22,7 +22,7 @@
         }
 
         .login-box {
-            width: 350px;
+            width: 370px;
             background: white;
             padding: 35px;
             border-radius: 15px;
@@ -64,47 +64,376 @@
         button:hover {
             background: #880e4f;
         }
+
+        .register-text {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .register-text a {
+            color: #ad1457;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-form {
+            display: none;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+        }
     </style>
 </head>
 
 <body>
 
-    <div class="login-box">
+<div class="login-box">
 
-        <h1>Vasavi Collections</h1>
+    <h1>Vasavi Collections</h1>
 
-        <p>Welcome! Please login to continue.</p>
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
 
-        <input type="text" id="name" placeholder="Enter your name">
+        <p>Login to continue</p>
 
-        <input type="tel" id="phone" placeholder="Enter mobile number">
+        <input
+            type="tel"
+            id="loginPhone"
+            placeholder="Enter mobile number"
+            maxlength="10"
+        >
 
-        <button onclick="login()">Continue</button>
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter password"
+        >
+
+        <button onclick="login()">
+            Login
+        </button>
+
+        <div class="register-text">
+            New customer?
+            <a onclick="showRegister()">
+                Create Account
+            </a>
+        </div>
 
     </div>
 
-    <script>
-        function login() {
 
-            let name = document.getElementById("name").value;
-            let phone = document.getElementById("phone").value;
+    <!-- REGISTER FORM -->
+    <div id="registerForm" class="register-form">
 
-            if (name === "" || phone === "") {
-                alert("Please enter your name and mobile number");
-                return;
-            }
+        <p>Create your account</p>
 
-            if (phone.length !== 10) {
-                alert("Please enter a valid 10-digit mobile number");
-                return;
-            }
+        <input
+            type="text"
+            id="registerName"
+            placeholder="Enter your name"
+        >
 
-            localStorage.setItem("customerName", name);
-            localStorage.setItem("customerPhone", phone);
+        <input
+            type="tel"
+            id="registerPhone"
+            placeholder="Enter mobile number"
+            maxlength="10"
+        >
 
-            window.location.href = "Index.html";
+        <input
+            type="password"
+            id="registerPassword"
+            placeholder="Create password"
+        >
+
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm password"
+        >
+
+        <button onclick="register()">
+            Create Account
+        </button>
+
+        <div class="register-text">
+            Already have an account?
+            <a onclick="showLogin()">
+                Login
+            </a>
+        </div>
+
+    </div>
+
+    <div id="message" class="message"></div>
+
+</div>
+
+
+<script>
+
+    // SHOW REGISTER
+    function showRegister() {
+
+        document.getElementById("loginForm").style.display = "none";
+
+        document.getElementById("registerForm").style.display = "block";
+
+        document.getElementById("message").innerText = "";
+    }
+
+
+    // SHOW LOGIN
+    function showLogin() {
+
+        document.getElementById("registerForm").style.display = "none";
+
+        document.getElementById("loginForm").style.display = "block";
+
+        document.getElementById("message").innerText = "";
+    }
+
+
+    // REGISTER
+    async function register() {
+
+        let name =
+            document.getElementById("registerName").value.trim();
+
+        let phone =
+            document.getElementById("registerPhone").value.trim();
+
+        let password =
+            document.getElementById("registerPassword").value;
+
+        let confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+
+        // VALIDATION
+        if (name === "" ||
+            phone === "" ||
+            password === "" ||
+            confirmPassword === "") {
+
+            showMessage("Please fill all fields.");
+
+            return;
         }
-    </script>
+
+
+        if (!/^[0-9]{10}$/.test(phone)) {
+
+            showMessage(
+                "Please enter a valid 10-digit mobile number."
+            );
+
+            return;
+        }
+
+
+        if (password.length < 6) {
+
+            showMessage(
+                "Password must contain at least 6 characters."
+            );
+
+            return;
+        }
+
+
+        if (password !== confirmPassword) {
+
+            showMessage(
+                "Passwords do not match."
+            );
+
+            return;
+        }
+
+
+        try {
+
+            const response = await fetch(
+                "/api/register",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        name: name,
+                        phone: phone,
+                        password: password
+                    })
+                }
+            );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                showMessage(
+                    result.message || "Registration failed."
+                );
+
+                return;
+            }
+
+
+            // SAVE LOGIN SESSION
+            localStorage.setItem(
+                "customerName",
+                result.user.name
+            );
+
+            localStorage.setItem(
+                "customerPhone",
+                result.user.phone
+            );
+
+            localStorage.setItem(
+                "isLoggedIn",
+                "true"
+            );
+
+
+            alert("Account created successfully!");
+
+
+            window.location.href =
+                "Index.html";
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "Server connection failed."
+            );
+        }
+    }
+
+
+
+    // LOGIN
+    async function login() {
+
+        let phone =
+            document.getElementById("loginPhone").value.trim();
+
+        let password =
+            document.getElementById("loginPassword").value;
+
+
+        if (phone === "" || password === "") {
+
+            showMessage(
+                "Please enter mobile number and password."
+            );
+
+            return;
+        }
+
+
+        if (!/^[0-9]{10}$/.test(phone)) {
+
+            showMessage(
+                "Please enter a valid 10-digit mobile number."
+            );
+
+            return;
+        }
+
+
+        try {
+
+            const response = await fetch(
+                "/api/login",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        phone: phone,
+                        password: password
+                    })
+                }
+            );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                showMessage(
+                    result.message || "Invalid login details."
+                );
+
+                return;
+            }
+
+
+            // SAVE CUSTOMER SESSION
+            localStorage.setItem(
+                "customerName",
+                result.user.name
+            );
+
+            localStorage.setItem(
+                "customerPhone",
+                result.user.phone
+            );
+
+            localStorage.setItem(
+                "isLoggedIn",
+                "true"
+            );
+
+
+            alert("Login successful!");
+
+
+            window.location.href =
+                "Index.html";
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "Server connection failed."
+            );
+        }
+    }
+
+
+    // MESSAGE
+    function showMessage(text) {
+
+        document.getElementById(
+            "message"
+        ).innerText = text;
+    }
+
+</script>
 
 </body>
 </html>
