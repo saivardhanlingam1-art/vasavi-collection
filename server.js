@@ -29,33 +29,43 @@ if (!fs.existsSync(enquiriesFile)) {
 }
 
 
-// Read JSON file
-function readData(file) {
+// Read users
+function getUsers() {
     try {
-        return JSON.parse(fs.readFileSync(file, "utf8"));
+        return JSON.parse(fs.readFileSync(usersFile, "utf8"));
     } catch (error) {
         return [];
     }
 }
 
 
-// Write JSON file
-function writeData(file, data) {
+// Save users
+function saveUsers(users) {
     fs.writeFileSync(
-        file,
-        JSON.stringify(data, null, 2)
+        usersFile,
+        JSON.stringify(users, null, 2)
     );
 }
 
 
-// Password hash
-function hashPassword(password) {
+// Read enquiries
+function getEnquiries() {
+    try {
+        return JSON.parse(
+            fs.readFileSync(enquiriesFile, "utf8")
+        );
+    } catch (error) {
+        return [];
+    }
+}
 
-    return crypto
-        .createHash("sha256")
-        .update(password)
-        .digest("hex");
 
+// Save enquiries
+function saveEnquiries(enquiries) {
+    fs.writeFileSync(
+        enquiriesFile,
+        JSON.stringify(enquiries, null, 2)
+    );
 }
 
 
@@ -64,11 +74,9 @@ function hashPassword(password) {
 // ===============================
 
 app.get("/", (req, res) => {
-
     res.sendFile(
-        path.join(__dirname, "Index.html")
+        path.join(__dirname, "Login.html")
     );
-
 });
 
 
@@ -78,101 +86,76 @@ app.get("/", (req, res) => {
 
 app.post("/api/register", (req, res) => {
 
-    const {
-        name,
-        phone,
-        password
-    } = req.body;
+    const { name, phone, password } = req.body;
 
-
-    // Validation
     if (!name || !phone || !password) {
-
         return res.status(400).json({
-            message: "All fields are required."
+            message: "Please fill all fields."
         });
-
     }
 
-
     if (!/^[0-9]{10}$/.test(phone)) {
-
         return res.status(400).json({
             message: "Please enter a valid 10-digit mobile number."
         });
-
     }
 
-
     if (password.length < 6) {
-
         return res.status(400).json({
             message: "Password must contain at least 6 characters."
         });
-
     }
 
+    const users = getUsers();
 
-    let users = readData(usersFile);
-
-
-    // Check existing user
-    const existingUser =
-        users.find(user => user.phone === phone);
-
+    // Check existing mobile number
+    const existingUser = users.find(
+        user => user.phone === phone
+    );
 
     if (existingUser) {
-
         return res.status(409).json({
-            message: "This mobile number is already registered."
+            message: "Mobile number already registered."
         });
-
     }
 
 
-    // Create user
+    // Hash password
+    const hashedPassword = crypto
+        .createHash("sha256")
+        .update(password)
+        .digest("hex");
+
+
     const newUser = {
-
         id: users.length + 1,
-
         name: name,
-
         phone: phone,
-
-        password: hashPassword(password),
-
+        password: hashedPassword,
         createdAt: new Date().toISOString()
-
     };
 
 
     users.push(newUser);
 
-    writeData(usersFile, users);
+    saveUsers(users);
 
 
-    console.log(
-        "New customer registered:",
-        phone
-    );
+    console.log("New customer registered:", {
+        id: newUser.id,
+        name: newUser.name,
+        phone: newUser.phone
+    });
 
 
     res.status(201).json({
-
         success: true,
-
-        message: "Account created successfully.",
-
+        message: "Account created successfully!",
         user: {
-
             id: newUser.id,
-
             name: newUser.name,
-
             phone: newUser.phone
-
         }
-
     });
 
 });
@@ -184,155 +167,98 @@ app.post("/api/register", (req, res) => {
 
 app.post("/api/login", (req, res) => {
 
-    const {
-        phone,
-        password
-    } = req.body;
-
+    const { phone, password } = req.body;
 
     if (!phone || !password) {
-
         return res.status(400).json({
-            message: "Mobile number and password are required."
+            message: "Please enter mobile number and password."
         });
-
     }
 
 
-    const users = readData(usersFile);
+    const users = getUsers();
 
 
     const user = users.find(
-        user =>
-            user.phone === phone &&
-            user.password === hashPassword(password)
+        user => user.phone === phone
     );
 
 
     if (!user) {
-
         return res.status(401).json({
-
-            message:
-                "Invalid mobile number or password."
-
+            message: "Mobile number not registered."
         });
-
     }
 
 
-    console.log(
-        "Customer logged in:",
-        phone
-    );
+    const hashedPassword = crypto
+        .createHash("sha256")
+        .update(password)
+        .digest("hex");
+
+
+    if (user.password !== hashedPassword) {
+        return res.status(401).json({
+            message: "Incorrect password."
+        });
+    }
+
+
+    console.log("Customer logged in:", {
+        name: user.name,
+        phone: user.phone
+    });
 
 
     res.json({
-
         success: true,
-
-        message: "Login successful.",
-
+        message: "Login successful!",
         user: {
-
             id: user.id,
-
             name: user.name,
-
             phone: user.phone
-
         }
-
     });
 
 });
 
 
 // ===============================
-// CREATE ENQUIRY
+// ENQUIRIES
 // ===============================
 
 app.post("/api/enquiries", (req, res) => {
 
-    const enquiry = req.body;
+    const enquiries = getEnquiries();
 
-
-    if (
-        !enquiry.name ||
-        !enquiry.phone ||
-        !enquiry.product
-    ) {
-
-        return res.status(400).json({
-
-            message:
-                "Name, phone and product are required."
-
-        });
-
-    }
-
-
-    let enquiries =
-        readData(enquiriesFile);
-
-
-    const newEnquiry = {
-
+    const enquiry = {
         id: enquiries.length + 1,
-
-        name: enquiry.name,
-
-        phone: enquiry.phone,
-
-        product: enquiry.product,
-
-        quantity: enquiry.quantity || 1,
-
-        message: enquiry.message || "",
-
+        ...req.body,
         date: new Date().toLocaleString()
-
     };
 
 
-    enquiries.push(newEnquiry);
+    enquiries.push(enquiry);
 
-    writeData(
-        enquiriesFile,
-        enquiries
-    );
+    saveEnquiries(enquiries);
 
 
-    console.log(
-        "New enquiry:",
-        newEnquiry
-    );
+    console.log("New enquiry:", enquiry);
 
 
     res.json({
-
         success: true,
-
-        message:
-            "Enquiry submitted successfully!",
-
-        enquiry: newEnquiry
-
+        message: "Enquiry submitted successfully!",
+        enquiry: enquiry
     });
 
 });
 
 
-// ===============================
-// GET ENQUIRIES
-// ===============================
-
+// Get enquiries
 app.get("/api/enquiries", (req, res) => {
 
-    const enquiries =
-        readData(enquiriesFile);
-
+    const enquiries = getEnquiries();
 
     res.json(enquiries);
 
@@ -340,55 +266,22 @@ app.get("/api/enquiries", (req, res) => {
 
 
 // ===============================
-// DELETE ENQUIRY
+// GET CUSTOMERS
 // ===============================
 
-app.delete("/api/enquiries/:id", (req, res) => {
+app.get("/api/users", (req, res) => {
 
-    let enquiries =
-        readData(enquiriesFile);
+    const users = getUsers();
 
+    // Don't send passwords
+    const safeUsers = users.map(user => ({
+        id: user.id,
+        name: user.name,
+        phone: user.phone,
+        createdAt: user.createdAt
+    }));
 
-    const id =
-        parseInt(req.params.id);
-
-
-    const oldLength =
-        enquiries.length;
-
-
-    enquiries =
-        enquiries.filter(
-            enquiry => enquiry.id !== id
-        );
-
-
-    if (enquiries.length === oldLength) {
-
-        return res.status(404).json({
-
-            message:
-                "Enquiry not found."
-
-        });
-
-    }
-
-
-    writeData(
-        enquiriesFile,
-        enquiries
-    );
-
-
-    res.json({
-
-        success: true,
-
-        message:
-            "Enquiry deleted successfully."
-
-    });
+    res.json(safeUsers);
 
 });
 
