@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
     <meta charset="UTF-8">
@@ -61,230 +60,272 @@
         }
 
 
-        /* PRODUCT DETAILS */
+        /* PRODUCT */
 
         .product-container {
-
             max-width: 1100px;
-
             margin: 60px auto;
-
             padding: 30px;
 
             display: grid;
-
             grid-template-columns: 1fr 1fr;
-
             gap: 50px;
 
             background: white;
-
             border-radius: 15px;
 
             box-shadow: 0 5px 25px rgba(0,0,0,0.1);
-
         }
 
 
         /* IMAGE */
 
         .product-image {
-
             height: 450px;
-
             background: #fce4ec;
-
             border-radius: 15px;
 
             display: flex;
-
             justify-content: center;
-
             align-items: center;
 
             font-size: 130px;
-
         }
 
 
         /* DETAILS */
 
         .product-details {
-
             padding: 20px 10px;
-
         }
 
         .product-details h1 {
-
             color: #880e4f;
-
             font-size: 36px;
-
             margin-bottom: 15px;
-
         }
 
         .product-description {
-
             color: #666;
-
             line-height: 1.7;
-
             margin-bottom: 20px;
-
         }
 
         .price {
-
             font-size: 30px;
-
             font-weight: bold;
-
             color: #ad1457;
-
             margin-bottom: 15px;
-
         }
 
         .available {
-
             color: green;
-
             font-weight: bold;
-
             margin-bottom: 25px;
-
         }
 
 
         /* PRODUCT INFO */
 
         .info {
-
             margin: 20px 0;
-
         }
 
         .info p {
-
             margin: 10px 0;
-
         }
 
         .info strong {
-
             color: #555;
-
         }
 
 
         /* QUANTITY */
 
         .quantity {
-
             display: flex;
-
             align-items: center;
-
             gap: 15px;
-
             margin: 25px 0;
-
         }
 
         .quantity button {
-
             width: 35px;
-
             height: 35px;
 
             border: none;
-
             border-radius: 5px;
 
             background: #f8bbd0;
-
             font-size: 20px;
-
             cursor: pointer;
-
         }
 
         #quantity {
-
             font-size: 18px;
-
             font-weight: bold;
-
         }
 
 
         /* BUTTONS */
 
         .buttons {
-
             display: flex;
-
             gap: 15px;
-
         }
 
         .btn {
-
             padding: 14px 25px;
 
             border: none;
+            border-radius: 7px;
+
+            font-size: 16px;
+            cursor: pointer;
+
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .buy-btn {
+            background: #ad1457;
+            color: white;
+        }
+
+        .enquire-btn {
+            border: 2px solid #ad1457;
+            color: #ad1457;
+            background: white;
+        }
+
+        .buy-btn:hover {
+            background: #880e4f;
+        }
+
+        .enquire-btn:hover {
+            background: #ad1457;
+            color: white;
+        }
+
+
+        /* ORDER FORM */
+
+        #orderSection {
+            display: none;
+
+            max-width: 700px;
+            margin: 30px auto 60px;
+
+            background: white;
+            padding: 35px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        #orderSection h2 {
+            color: #ad1457;
+            margin-bottom: 10px;
+        }
+
+        .order-product {
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .order-product p {
+            margin: 7px 0;
+        }
+
+        .order-form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .order-form input,
+        .order-form textarea,
+        .order-form select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
 
             border-radius: 7px;
+
+            font-size: 15px;
+        }
+
+        .order-form textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        .place-order-btn {
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #ad1457;
+
+            color: white;
+
+            font-size: 17px;
+
+            cursor: pointer;
+        }
+
+        .place-order-btn:hover {
+            background: #880e4f;
+        }
+
+        .cancel-btn {
+
+            width: 100%;
+
+            margin-top: 10px;
+
+            padding: 12px;
+
+            border: 2px solid #ad1457;
+
+            border-radius: 8px;
+
+            background: white;
+
+            color: #ad1457;
 
             font-size: 16px;
 
             cursor: pointer;
+        }
 
-            text-decoration: none;
+        .order-message {
+
+            margin-top: 15px;
 
             text-align: center;
 
-        }
-
-        .buy-btn {
-
-            background: #ad1457;
-
-            color: white;
-
-        }
-
-        .enquire-btn {
-
-            border: 2px solid #ad1457;
-
-            color: #ad1457;
-
-            background: white;
-
-        }
-
-        .buy-btn:hover {
-
-            background: #880e4f;
-
-        }
-
-        .enquire-btn:hover {
-
-            background: #ad1457;
-
-            color: white;
-
+            font-weight: bold;
         }
 
 
-        /* BACK BUTTON */
+        /* BACK */
 
         .back {
-
             display: block;
 
             width: 1100px;
@@ -298,7 +339,6 @@
             text-decoration: none;
 
             font-weight: bold;
-
         }
 
 
@@ -315,7 +355,6 @@
             background: #880e4f;
 
             color: white;
-
         }
 
 
@@ -324,15 +363,11 @@
         @media(max-width: 768px) {
 
             nav ul {
-
                 display: none;
-
             }
 
             .logo {
-
                 font-size: 20px;
-
             }
 
             .product-container {
@@ -344,27 +379,24 @@
                 padding: 20px;
 
                 gap: 20px;
-
             }
 
             .product-image {
-
                 height: 300px;
-
             }
 
             .product-details h1 {
-
                 font-size: 28px;
-
             }
 
             .buttons {
-
                 flex-direction: column;
-
             }
 
+            #orderSection {
+                margin: 20px 15px 40px;
+                padding: 25px;
+            }
         }
 
     </style>
@@ -439,7 +471,9 @@
                 Designer Dress
             </h1>
 
-            <p class="product-description" id="productDescription">
+            <p
+                class="product-description"
+                id="productDescription">
 
                 Beautiful designer dress suitable for
                 parties, functions and special occasions.
@@ -461,6 +495,7 @@
 
                 <p>
                     <strong>Category:</strong>
+
                     <span id="productCategory">
                         Dress
                     </span>
@@ -505,16 +540,13 @@
             <div class="buttons">
 
                 <button
-                    <a
-    href="Enquiry.html"
-    class="btn buy-btn">
+                    class="btn buy-btn"
+                    onclick="buyProduct()">
 
-    
-
-</a>
-                    Buy / Enquire
+                    Buy Now
 
                 </button>
+
 
                 <button
                     class="btn enquire-btn"
@@ -531,6 +563,147 @@
     </section>
 
 
+
+    <!-- ORDER SECTION -->
+
+    <section id="orderSection">
+
+        <h2>
+            Place Your Order
+        </h2>
+
+        <p>
+            Enter your delivery details below.
+        </p>
+
+
+        <div class="order-product">
+
+            <p>
+                <strong>Product:</strong>
+
+                <span id="orderProductName">
+                </span>
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+
+                <span id="orderProductPrice">
+                </span>
+            </p>
+
+            <p>
+                <strong>Quantity:</strong>
+
+                <span id="orderQuantity">
+                </span>
+            </p>
+
+            <p>
+                <strong>Total:</strong>
+
+                <span id="orderTotal">
+                </span>
+            </p>
+
+        </div>
+
+
+        <div class="order-form">
+
+
+            <label>
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="orderName"
+                placeholder="Enter your full name"
+            >
+
+
+            <label>
+                Mobile Number
+            </label>
+
+            <input
+                type="tel"
+                id="orderPhone"
+                placeholder="Enter mobile number"
+                maxlength="10"
+            >
+
+
+            <label>
+                Delivery Address
+            </label>
+
+            <textarea
+                id="orderAddress"
+                placeholder="Enter complete delivery address">
+            </textarea>
+
+
+            <label>
+                Pincode
+            </label>
+
+            <input
+                type="tel"
+                id="orderPincode"
+                placeholder="Enter 6-digit pincode"
+                maxlength="6"
+            >
+
+
+            <label>
+                Payment Method
+            </label>
+
+            <select id="paymentMethod">
+
+                <option value="Cash on Delivery">
+                    Cash on Delivery
+                </option>
+
+                <option value="UPI">
+                    UPI
+                </option>
+
+            </select>
+
+
+            <button
+                class="place-order-btn"
+                onclick="placeOrder()">
+
+                Place Order
+
+            </button>
+
+
+            <button
+                class="cancel-btn"
+                onclick="cancelOrder()">
+
+                Cancel
+
+            </button>
+
+
+            <div
+                id="orderMessage"
+                class="order-message">
+            </div>
+
+        </div>
+
+    </section>
+
+
+
     <!-- FOOTER -->
 
     <footer>
@@ -540,23 +713,34 @@
     </footer>
 
 
+
     <script>
 
 
-        // CUSTOMER NAME
+        // =========================
+        // CUSTOMER
+        // =========================
 
         let customerName =
             localStorage.getItem("customerName");
 
+        let customerPhone =
+            localStorage.getItem("customerPhone");
+
+
         if (customerName) {
 
-            document.getElementById("customerName")
-                .innerText = "Hi, " + customerName;
+            document.getElementById(
+                "customerName"
+            ).innerText =
+                "Hi, " + customerName;
 
         }
 
 
+        // =========================
         // QUANTITY
+        // =========================
 
         let quantity = 1;
 
@@ -565,8 +749,9 @@
 
             quantity++;
 
-            document.getElementById("quantity")
-                .innerText = quantity;
+            document.getElementById(
+                "quantity"
+            ).innerText = quantity;
 
         }
 
@@ -577,40 +762,331 @@
 
                 quantity--;
 
-                document.getElementById("quantity")
-                    .innerText = quantity;
+                document.getElementById(
+                    "quantity"
+                ).innerText = quantity;
 
             }
 
         }
 
 
-        // BUY / ENQUIRE
+        // =========================
+        // GET PRICE
+        // =========================
 
-        function buyProduct() {
+        function getProductPrice() {
 
-            let product =
-                document.getElementById("productName")
-                .innerText;
+            let priceText =
+                document.getElementById(
+                    "productPrice"
+                ).innerText;
 
-            alert(
-                "Thank you " +
-                customerName +
-                "! Your enquiry for " +
-                product +
-                " has been received."
+            return Number(
+                priceText.replace(
+                    /[^0-9.]/g,
+                    ""
+                )
             );
 
         }
 
 
-        // ASK ABOUT PRODUCT
+        // =========================
+        // BUY PRODUCT
+        // =========================
+
+        function buyProduct() {
+
+            if (!customerName) {
+
+                alert(
+                    "Please login before placing an order."
+                );
+
+                window.location.href =
+                    "Login.html";
+
+                return;
+            }
+
+
+            let product =
+                document.getElementById(
+                    "productName"
+                ).innerText;
+
+
+            let price =
+                getProductPrice();
+
+
+            let total =
+                price * quantity;
+
+
+            document.getElementById(
+                "orderProductName"
+            ).innerText = product;
+
+
+            document.getElementById(
+                "orderProductPrice"
+            ).innerText =
+                "₹" + price.toLocaleString("en-IN");
+
+
+            document.getElementById(
+                "orderQuantity"
+            ).innerText = quantity;
+
+
+            document.getElementById(
+                "orderTotal"
+            ).innerText =
+                "₹" + total.toLocaleString("en-IN");
+
+
+            // Fill customer details automatically
+
+            document.getElementById(
+                "orderName"
+            ).value =
+                customerName || "";
+
+
+            document.getElementById(
+                "orderPhone"
+            ).value =
+                customerPhone || "";
+
+
+            document.getElementById(
+                "orderSection"
+            ).style.display = "block";
+
+
+            document.getElementById(
+                "orderSection"
+            ).scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // =========================
+        // PLACE ORDER
+        // =========================
+
+        async function placeOrder() {
+
+
+            let name =
+                document.getElementById(
+                    "orderName"
+                ).value.trim();
+
+
+            let phone =
+                document.getElementById(
+                    "orderPhone"
+                ).value.trim();
+
+
+            let address =
+                document.getElementById(
+                    "orderAddress"
+                ).value.trim();
+
+
+            let pincode =
+                document.getElementById(
+                    "orderPincode"
+                ).value.trim();
+
+
+            let paymentMethod =
+                document.getElementById(
+                    "paymentMethod"
+                ).value;
+
+
+            let product =
+                document.getElementById(
+                    "productName"
+                ).innerText;
+
+
+            let price =
+                getProductPrice();
+
+
+            let total =
+                price * quantity;
+
+
+            // VALIDATION
+
+            if (
+                name === "" ||
+                phone === "" ||
+                address === "" ||
+                pincode === ""
+            ) {
+
+                showOrderMessage(
+                    "Please fill all delivery details."
+                );
+
+                return;
+            }
+
+
+            if (
+                !/^[0-9]{10}$/.test(phone)
+            ) {
+
+                showOrderMessage(
+                    "Please enter a valid 10-digit mobile number."
+                );
+
+                return;
+            }
+
+
+            if (
+                !/^[0-9]{6}$/.test(pincode)
+            ) {
+
+                showOrderMessage(
+                    "Please enter a valid 6-digit pincode."
+                );
+
+                return;
+            }
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        "/api/orders",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                name: name,
+
+                                phone: phone,
+
+                                address: address,
+
+                                pincode: pincode,
+
+                                product: product,
+
+                                price: price,
+
+                                quantity: quantity,
+
+                                total: total,
+
+                                paymentMethod:
+                                    paymentMethod
+
+                            })
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    showOrderMessage(
+                        result.message ||
+                        "Order failed."
+                    );
+
+                    return;
+                }
+
+
+                alert(
+                    "Order placed successfully!"
+                );
+
+
+                showOrderMessage(
+                    "Order placed successfully! Order ID: " +
+                    result.order.id
+                );
+
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                showOrderMessage(
+                    "Server connection failed."
+                );
+
+            }
+
+        }
+
+
+        // =========================
+        // CANCEL ORDER
+        // =========================
+
+        function cancelOrder() {
+
+            document.getElementById(
+                "orderSection"
+            ).style.display = "none";
+
+        }
+
+
+        // =========================
+        // MESSAGE
+        // =========================
+
+        function showOrderMessage(text) {
+
+            document.getElementById(
+                "orderMessage"
+            ).innerText = text;
+
+        }
+
+
+        // =========================
+        // ENQUIRY
+        // =========================
 
         function enquireProduct() {
 
             let product =
-                document.getElementById("productName")
-                .innerText;
+                document.getElementById(
+                    "productName"
+                ).innerText;
+
 
             alert(
                 "You selected: " +
@@ -620,10 +1096,8 @@
 
         }
 
-
     </script>
 
 
 </body>
-
 </html>
